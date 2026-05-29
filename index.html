@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Parabéns! Sua transformação começa agora</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,900;1,9..144,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g:#2da84f;--gd:#1a7a38;--gdd:#0f4a22;--gl:#e8f7ee;--gl2:#d0f0dc;
+  --clay:#e0a45e;--clay-d:#c9863f;
+  --ink:#0f2417;--ink2:#3f5648;--cream:#f5f3ea;--cream2:#eae3d1;
+  --border:#dfe7df;--shadow:0 10px 40px rgba(15,74,34,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  font-family:'DM Sans',sans-serif;color:var(--ink);
+  background:
+    radial-gradient(circle at 85% -5%, rgba(45,168,79,.18), transparent 45%),
+    radial-gradient(circle at 0% 100%, rgba(224,164,94,.14), transparent 40%),
+    var(--cream);
+  min-height:100vh;overflow-x:hidden;
+}
+h1,h2,h3{font-family:'Fraunces',serif;line-height:1.05;font-weight:900}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px}
+
+/* ===== HERO / PARABÉNS ===== */
+.hero{position:relative;padding:64px 0 30px;text-align:center;overflow:hidden}
+.badge-win{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--gl);color:var(--gd);font-weight:700;font-size:.82rem;
+  letter-spacing:.12em;text-transform:uppercase;
+  padding:9px 18px;border-radius:40px;margin-bottom:22px;border:1px solid var(--gl2);
+  opacity:0;animation:rise .7s .1s forwards;
+}
+.check-burst{
+  width:84px;height:84px;border-radius:50%;margin:0 auto 24px;
+  background:linear-gradient(135deg,var(--g),var(--gd));
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 12px 34px rgba(45,168,79,.4);
+  opacity:0;transform:scale(.4);animation:pop .6s .15s cubic-bezier(.2,1.4,.4,1) forwards;
+  position:relative;
+}
+.check-burst svg{width:44px;height:44px;stroke:#fff;stroke-width:3.5;fill:none;
+  stroke-dasharray:40;stroke-dashoffset:40;animation:draw .5s .55s forwards}
+.check-burst::after{
+  content:"";position:absolute;inset:-8px;border-radius:50%;
+  border:2px solid var(--g);opacity:.5;animation:ring 1.6s .6s ease-out infinite;
+}
+.hero h1{
+  font-size:clamp(2rem,6.5vw,3.1rem);margin-bottom:16px;color:var(--gdd);
+  opacity:0;animation:rise .7s .3s forwards;
+}
+.hero h1 em{font-style:italic;color:var(--clay-d)}
+.hero p.sub{
+  font-size:clamp(1.02rem,2.4vw,1.18rem);color:var(--ink2);max-width:46ch;
+  margin:0 auto 10px;opacity:0;animation:rise .7s .45s forwards;
+}
+.hero .micro{font-size:.9rem;color:var(--g);font-weight:600;margin-top:14px;
+  opacity:0;animation:rise .7s .6s forwards}
+
+/* ===== QUIZ ===== */
+.quiz-card{
+  background:#fff;border-radius:24px;box-shadow:var(--shadow);
+  border:1px solid var(--border);padding:30px 26px 26px;margin:18px 0 40px;
+  opacity:0;animation:rise .7s .7s forwards;
+}
+.q-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.q-count{font-size:.8rem;font-weight:700;color:var(--gd);letter-spacing:.05em}
+.q-pct{font-size:.8rem;font-weight:600;color:var(--ink2)}
+.bar{height:9px;background:var(--gl);border-radius:20px;overflow:hidden;margin-bottom:24px}
+.bar-fill{height:100%;width:0;background:linear-gradient(90deg,var(--g),var(--gd));
+  border-radius:20px;transition:width .5s cubic-bezier(.4,0,.2,1)}
+.q-text{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(1.3rem,3.4vw,1.6rem);
+  color:var(--ink);margin-bottom:6px;line-height:1.15}
+.q-hint{font-size:.92rem;color:var(--ink2);margin-bottom:20px}
+.opts{display:flex;flex-direction:column;gap:11px}
+.opt{
+  display:flex;align-items:center;gap:14px;padding:15px 16px;border-radius:14px;
+  border:2px solid var(--border);background:#fff;cursor:pointer;text-align:left;
+  font-size:1rem;font-weight:500;color:var(--ink);
+  transition:border-color .18s,background .18s,transform .12s;
+}
+.opt:hover{border-color:var(--gl2);background:var(--gl)}
+.opt:active{transform:scale(.99)}
+.opt.sel{border-color:var(--g);background:var(--gl)}
+.opt .ic{font-size:1.4rem;flex-shrink:0;width:30px;text-align:center}
+.opt .lab{flex:1}
+.opt .dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--border);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;transition:.18s}
+.opt.sel .dot{border-color:var(--g);background:var(--g)}
+.opt .dot svg{width:12px;height:12px;stroke:#fff;stroke-width:3;fill:none;opacity:0;transition:.18s}
+.opt.sel .dot svg{opacity:1}
+
+/* ===== ANÁLISE / RESULTADO ===== */
+.analysis{display:none;text-align:center}
+.analysis.show{display:block;animation:rise .6s forwards}
+.an-emoji{font-size:3rem;margin-bottom:8px}
+.analysis h2{font-size:clamp(1.6rem,4.5vw,2.2rem);color:var(--gdd);margin-bottom:14px}
+.analysis h2 em{font-style:italic;color:var(--clay-d)}
+.an-box{background:var(--gl);border:1px solid var(--gl2);border-radius:16px;
+  padding:20px;margin:18px 0;text-align:left}
+.an-box .line{display:flex;gap:12px;align-items:flex-start;padding:9px 0;
+  border-bottom:1px dashed var(--gl2);font-size:.97rem}
+.an-box .line:last-child{border-bottom:none}
+.an-box .line b{color:var(--gd)}
+.an-box .line .ck{color:var(--g);font-weight:800;flex-shrink:0}
+.dl-btn{
+  display:inline-flex;flex-direction:column;align-items:center;gap:3px;
+  width:100%;background:linear-gradient(135deg,var(--g),var(--gd));color:#fff;
+  border:none;border-radius:16px;padding:20px;font-size:1.18rem;font-weight:700;
+  font-family:'DM Sans',sans-serif;cursor:pointer;text-decoration:none;
+  box-shadow:0 14px 34px rgba(45,168,79,.4);transition:transform .2s,box-shadow .2s;
+  margin-top:8px;animation:pulse 2.2s ease-in-out infinite;
+}
+.dl-btn:hover{transform:translateY(-3px);box-shadow:0 20px 44px rgba(45,168,79,.5)}
+.dl-btn .s{font-size:.82rem;font-weight:500;opacity:.92}
+.dl-note{font-size:.82rem;color:var(--ink2);margin-top:14px;display:flex;
+  align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+
+/* ===== PROVA SOCIAL (TOASTS) ===== */
+#toasts{position:fixed;left:14px;bottom:14px;z-index:9000;display:flex;
+  flex-direction:column;gap:10px;max-width:330px;pointer-events:none}
+.toast{
+  display:flex;align-items:center;gap:11px;background:#fff;border-radius:14px;
+  padding:11px 14px 11px 11px;box-shadow:0 8px 28px rgba(15,74,34,.18);
+  border:1px solid var(--border);
+  opacity:0;transform:translateX(-120%);animation:toastIn .5s forwards;
+}
+.toast.out{animation:toastOut .5s forwards}
+.toast .av{width:40px;height:40px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:#fff;font-weight:700}
+.toast .tx{flex:1;min-width:0}
+.toast .tx .nm{font-size:.86rem;font-weight:700;color:var(--ink);line-height:1.2}
+.toast .tx .ds{font-size:.78rem;color:var(--ink2);line-height:1.25;margin-top:2px}
+.toast .tx .ds b{color:var(--gd)}
+.toast .tg{position:absolute;top:8px;right:10px;font-size:.62rem;color:#b9c4bc}
+.toast .stars{color:var(--clay);font-size:.72rem;letter-spacing:1px;margin-top:1px}
+@media(max-width:560px){#toasts{max-width:78vw;left:10px;bottom:10px}}
+
+/* mute btn */
+#sndToggle{position:fixed;bottom:16px;right:16px;z-index:9999;width:42px;height:42px;
+  border-radius:50%;border:none;background:rgba(26,122,56,.92);color:#fff;cursor:pointer;
+  box-shadow:0 4px 14px rgba(0,0,0,.18);font-size:18px;display:flex;align-items:center;
+  justify-content:center;transition:transform .15s,background .2s}
+
+.foot{text-align:center;font-size:.74rem;color:#9aa89e;padding:10px 0 90px;line-height:1.5}
+
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pop{to{opacity:1;transform:scale(1)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes ring{0%{transform:scale(1);opacity:.5}100%{transform:scale(1.5);opacity:0}}
+@keyframes pulse{0%,100%{box-shadow:0 14px 34px rgba(45,168,79,.4)}50%{box-shadow:0 14px 44px rgba(45,168,79,.65)}}
+@keyframes toastIn{to{opacity:1;transform:translateX(0)}}
+@keyframes toastOut{to{opacity:0;transform:translateX(-120%)}}
+@keyframes confetti{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+.confetti{position:fixed;top:-20px;width:10px;height:14px;z-index:8500;pointer-events:none;
+  animation:confetti linear forwards}
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="wrap">
+    <span class="badge-win">✦ Pagamento confirmado</span>
+    <div class="check-burst">
+      <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+    </div>
+    <h1>Parabéns! O seu corpo <em>novo</em> começa a partir de agora.</h1>
+    <p class="sub">Você acabou de dar o passo que a maioria adia por anos. A partir de hoje, você vai emagrecer seguindo as receitas certas — do jeito simples, natural e sem gastar fortuna.</p>
+    <p class="micro">⬇ Antes de liberar seu manual, responda 21 perguntas rápidas para personalizarmos seu plano</p>
+  </div>
+</section>
+
+<!-- ===== QUIZ ===== -->
+<div class="wrap">
+  <div class="quiz-card" id="quizCard">
+    <div id="quizArea">
+      <div class="q-top">
+        <span class="q-count" id="qCount">Pergunta 1 de 21</span>
+        <span class="q-pct" id="qPct">5%</span>
+      </div>
+      <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+      <div class="q-text" id="qText"></div>
+      <div class="q-hint" id="qHint"></div>
+      <div class="opts" id="opts"></div>
+    </div>
+
+    <!-- ANÁLISE FINAL -->
+    <div class="analysis" id="analysis">
+      <div class="an-emoji">🎉</div>
+      <h2>Seu plano está <em>pronto</em>, <span id="leadName">guerreira</span>!</h2>
+      <p class="sub" style="opacity:1;animation:none;color:var(--ink2);margin-bottom:4px">
+        Com base nas suas respostas, montamos as orientações ideais para o seu perfil. Tudo já está dentro do seu manual.</p>
+      <div class="an-box" id="anBox"></div>
+      <a href="metodo-mounjaro-completo.pdf" download class="dl-btn" id="dlBtn" onclick="downloadFx()">
+        📘 Baixar meu Manual Completo
+        <span class="s">Guia de 21 páginas · 6 receitas · protocolo · tabela de acompanhamento</span>
+      </a>
+      <div class="dl-note">🔒 Acesso vitalício &nbsp;·&nbsp; 📱 Funciona no celular e computador</div>
+    </div>
+  </div>
+</div>
+
+<div class="foot">
+  Conteúdo educativo. Não substitui acompanhamento médico ou nutricional. Resultados variam de pessoa para pessoa.<br>
+  Depoimentos e notificações exibidos são ilustrativos. © 2026 Método Mounjaro de Pobre.
+</div>
+
+<div id="toasts"></div>
+
+<script>
+/* ====================== QUIZ ====================== */
+const QUESTIONS=[
+ {q:"Qual é o seu principal objetivo agora?",h:"Isso define o foco do seu plano.",o:[["🎯","Perder gordura localizada"],["⚖️","Emagrecer de forma geral"],["💪","Emagrecer e manter (anti-sanfona)"],["✨","Mais saúde e disposição"]]},
+ {q:"Como está sua fome ao longo do dia?",h:"Vamos ajustar as bebidas certas para você.",o:[["🌅","Maior pela manhã"],["☀️","Maior à tarde"],["🌙","Maior à noite"],["🔁","O dia todo, sem parar"]]},
+ {q:"Quantas refeições você costuma fazer por dia?",h:"",o:[["1️⃣","1 a 2 refeições"],["3️⃣","3 refeições"],["5️⃣","4 a 5 refeições"],["🍽️","Belisco o tempo todo"]]},
+ {q:"Quanta água você bebe por dia?",h:"A hidratação acelera (ou trava) o resultado.",o:[["💧","Menos de 1 litro"],["🥤","1 a 2 litros"],["🚰","Mais de 2 litros"],["❓","Não faço ideia"]]},
+ {q:"Como está a sua qualidade de sono?",h:"Sono ruim aumenta a fome no dia seguinte.",o:[["😴","Durmo muito bem"],["😐","Razoável"],["😣","Durmo mal quase sempre"],["🌃","Tenho insônia"]]},
+ {q:"Com que frequência você se exercita?",h:"",o:[["🏃","Quase todos os dias"],["🚶","2 a 3x por semana"],["🛋️","Raramente"],["🚫","Não me exercito"]]},
+ {q:"Qual seu maior vilão na alimentação?",h:"Vamos te dar a substituição certa.",o:[["🍞","Pães e massas"],["🍫","Doces e açúcar"],["🥤","Refrigerantes"],["🍟","Frituras e fast-food"]]},
+ {q:"Em que período você mais 'escorrega' na dieta?",h:"",o:[["🌅","Café da manhã"],["🍽️","Almoço"],["🌆","Lanche da tarde"],["🌙","Noite / madrugada"]]},
+ {q:"Você sente ansiedade que te leva a comer?",h:"",o:[["😌","Quase nunca"],["😬","Às vezes"],["😰","Com frequência"],["🆘","Quase todo dia"]]},
+ {q:"Como é sua rotina no dia a dia?",h:"Vamos encaixar o método na sua realidade.",o:[["🏃‍♀️","Muito corrida"],["⚖️","Equilibrada"],["🏠","Mais tranquila / em casa"],["🌀","Totalmente imprevisível"]]},
+ {q:"Você já tentou emagrecer antes?",h:"",o:[["🔄","Várias vezes, sem sucesso"],["📉","Sim, mas voltei a engordar"],["🆕","É a minha primeira vez"],["✅","Sim, e consegui manter"]]},
+ {q:"O que mais te atrapalhou nas tentativas anteriores?",h:"",o:[["🍴","Fome o tempo todo"],["⏰","Falta de tempo"],["💸","Dietas caras demais"],["📋","Não sabia o que comer"]]},
+ {q:"Como está sua disposição/energia hoje?",h:"",o:[["⚡","Cheia de energia"],["🔋","Mediana"],["🪫","Quase sempre cansada"],["😵","Exausta o tempo todo"]]},
+ {q:"Você consome cafeína (café, chá)?",h:"Importa para o chá termogênico.",o:[["☕","Sim, todos os dias"],["🍵","De vez em quando"],["🚫","Não consumo"],["❌","Não posso por saúde"]]},
+ {q:"Como é seu consumo de frutas e verduras?",h:"",o:[["🥗","Todos os dias"],["🥦","Algumas vezes na semana"],["🍎","Raramente"],["🙅","Quase nunca"]]},
+ {q:"Você costuma cozinhar a própria comida?",h:"",o:[["👩‍🍳","Sim, sempre"],["🍳","Às vezes"],["🥡","Quase sempre peço pronto"],["⏳","Não tenho tempo"]]},
+ {q:"Qual seu nível de comprometimento agora?",h:"Seja honesta — isso define o ritmo.",o:[["🔥","Total, vou seguir à risca"],["💪","Alto, com alguns deslizes"],["🙂","Médio, passo a passo"],["🐢","Quero ir devagar"]]},
+ {q:"Em quanto tempo quer ver os primeiros resultados?",h:"",o:[["⚡","Já nas primeiras semanas"],["📅","Em 1 mês"],["🗓️","Em 2 a 3 meses"],["🌱","Sem pressa, no meu tempo"]]},
+ {q:"O que mais te motiva a emagrecer?",h:"",o:[["👗","Vestir o que eu gosto"],["📸","Autoestima e fotos"],["❤️","Saúde e exames"],["👨‍👩‍👧","Família / qualidade de vida"]]},
+ {q:"Você prefere que o plano seja...",h:"",o:[["📏","Bem detalhado e rígido"],["🔀","Flexível, com opções"],["🎯","Simples e direto"],["🤝","Com acompanhamento próximo"]]},
+ {q:"Pronta para começar de verdade hoje?",h:"Última pergunta!",o:[["🚀","Sim! Bora pra cima"],["💯","Com certeza, decidida"],["🙌","Sim, animada demais"],["🔥","Nasci pronta"]]}
+];
+
+let idx=0; const answers=[];
+const qCount=document.getElementById('qCount'),qPct=document.getElementById('qPct'),
+ barFill=document.getElementById('barFill'),qText=document.getElementById('qText'),
+ qHint=document.getElementById('qHint'),optsEl=document.getElementById('opts');
+
+function render(){
+  const Q=QUESTIONS[idx];
+  qCount.textContent=`Pergunta ${idx+1} de ${QUESTIONS.length}`;
+  const pct=Math.round(((idx)/QUESTIONS.length)*100);
+  qPct.textContent=pct+'%';
+  barFill.style.width=pct+'%';
+  qText.textContent=Q.q;
+  qHint.textContent=Q.h||'';
+  qHint.style.display=Q.h?'block':'none';
+  optsEl.innerHTML='';
+  Q.o.forEach((o,i)=>{
+    const b=document.createElement('button');
+    b.className='opt';
+    b.innerHTML=`<span class="ic">${o[0]}</span><span class="lab">${o[1]}</span>
+      <span class="dot"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>`;
+    b.onclick=()=>choose(i,b);
+    optsEl.appendChild(b);
+  });
+}
+function choose(i,btn){
+  if(window.__chime)window.__chime();
+  document.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));
+  btn.classList.add('sel');
+  answers[idx]=i;
+  setTimeout(()=>{
+    idx++;
+    if(idx>=QUESTIONS.length){finish();}
+    else{render();document.getElementById('quizCard').scrollIntoView({behavior:'smooth',block:'start'});}
+  },300);
+}
+function finish(){
+  barFill.style.width='100%';qPct.textContent='100%';
+  document.getElementById('quizArea').style.display='none';
+  const an=document.getElementById('analysis');an.classList.add('show');
+  // análise "personalizada" simples a partir de algumas respostas
+  const box=document.getElementById('anBox');
+  const fome=['da manhã','da tarde','da noite','o dia todo'][answers[1]||0];
+  const vilao=['pães e massas','doces','refrigerantes','frituras'][answers[6]||0];
+  const motiv=['vestir o que gosta','autoestima','saúde','família'][answers[18]||0];
+  box.innerHTML=`
+    <div class="line"><span class="ck">✓</span><div>Seu pico de fome é <b>${fome}</b> → priorize a <b>Bebida Anti-Fome</b> nesse horário.</div></div>
+    <div class="line"><span class="ck">✓</span><div>Seu maior vilão é <b>${vilao}</b> → use as <b>substituições do manual</b> para cortar sem sofrer.</div></div>
+    <div class="line"><span class="ck">✓</span><div>Sua motivação (<b>${motiv}</b>) será seu combustível no <b>protocolo de 21 dias</b>.</div></div>
+    <div class="line"><span class="ck">✓</span><div>Plano personalizado <b>desbloqueado</b>. Tudo pronto no seu manual completo. 🎁</div></div>`;
+  burstConfetti();
+  if(window.__chime){window.__chime();setTimeout(window.__chime,180);}
+  an.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function downloadFx(){ if(window.__chime){window.__chime();setTimeout(window.__chime,160);} burstConfetti(); }
+render();
+
+/* ====================== CONFETTI ====================== */
+function burstConfetti(){
+  const cols=['#2da84f','#1a7a38','#e0a45e','#d0f0dc','#c9863f'];
+  for(let i=0;i<60;i++){
+    const c=document.createElement('div');
+    c.className='confetti';
+    c.style.left=Math.random()*100+'vw';
+    c.style.background=cols[i%cols.length];
+    c.style.animationDuration=(2.2+Math.random()*1.8)+'s';
+    c.style.animationDelay=(Math.random()*.4)+'s';
+    c.style.transform=`rotate(${Math.random()*360}deg)`;
+    if(Math.random()>.5)c.style.borderRadius='50%';
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),4200);
+  }
+}
+
+/* ====================== PROVA SOCIAL (TOASTS) ====================== */
+const NAMES=["Juliana M.","Patrícia S.","Fernanda R.","Camila A.","Mariana L.","Aline C.","Bruna T.","Renata P.","Carla F.","Vanessa D.","Tatiane S.","Sabrina O.","Letícia G.","Roberta N.","Daniela V.","Marcos A.","Rafael S.","Eduardo L.","Thiago M.","Lucas R.","Gabriela F.","Simone B.","Adriana C.","Priscila M."];
+const CITIES=["São Paulo","Rio de Janeiro","Belo Horizonte","Curitiba","Porto Alegre","Salvador","Recife","Fortaleza","Goiânia","Campinas","Manaus","Brasília","Florianópolis","Natal"];
+const AVCOLORS=["#2da84f","#1a7a38","#c9863f","#e0a45e","#3f8f57","#2f7d8a","#8a5a2f","#557a3f"];
+const TESTI=[
+ "Já perdi 3kg só com os chás! 😍",
+ "Muito fácil de seguir, recomendo!",
+ "O chá da manhã virou meu vício 🙏",
+ "Tô amando, sem passar fome!",
+ "Melhor compra que fiz esse ano ❤️",
+ "Em 1 semana já vejo diferença!",
+ "Simples e funciona de verdade!",
+ "Indiquei pra toda a família 👨‍👩‍👧"
+];
+function rand(a){return a[Math.floor(Math.random()*a.length)]}
+function initials(n){return n.split(' ').map(p=>p[0]).join('').slice(0,2).toUpperCase()}
+
+function makeToast(){
+  const type=Math.random();
+  const name=rand(NAMES),city=rand(CITIES),color=rand(AVCOLORS);
+  let inner;
+  if(type<0.4){ // comprou
+    inner=`<div class="tx"><div class="nm">${name} • ${city}</div>
+      <div class="ds">acabou de <b>adquirir</b> o método ✅</div></div>`;
+  }else if(type<0.7){ // indicou
+    inner=`<div class="tx"><div class="nm">${name} • ${city}</div>
+      <div class="ds"><b>indicou</b> para uma amiga 💚</div></div>`;
+  }else{ // depoimento
+    inner=`<div class="tx"><div class="nm">${name}</div>
+      <div class="stars">★★★★★</div>
+      <div class="ds">"${rand(TESTI)}"</div></div>`;
+  }
+  const t=document.createElement('div');
+  t.className='toast';t.style.position='relative';
+  t.innerHTML=`<div class="av" style="background:${color}">${initials(name)}</div>${inner}
+    <span class="tg">agora</span>`;
+  const box=document.getElementById('toasts');
+  box.appendChild(t);
+  // limita a 3 na tela
+  while(box.children.length>3){box.removeChild(box.firstChild);}
+  setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),500);},5200);
+}
+// primeiro depois de 2.5s, depois em loop com intervalo variável
+setTimeout(function loop(){
+  makeToast();
+  setTimeout(loop, 3500+Math.random()*3000);
+},2500);
+
+/* ====================== SOM (sino cristalino) ====================== */
+(function(){
+  var ctx=null,muted=false;
+  function ensure(){if(!ctx){try{ctx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(ctx.state==='suspended')ctx.resume();return ctx;}
+  function chime(){
+    if(muted)return;var c=ensure();if(!c)return;var now=c.currentTime;
+    var m=c.createGain();m.gain.setValueAtTime(.0001,now);
+    m.gain.exponentialRampToValueAtTime(.13,now+.012);
+    m.gain.exponentialRampToValueAtTime(.0001,now+.9);m.connect(c.destination);
+    [1046.50,1567.98].forEach(function(f,i){
+      var o=c.createOscillator();o.type='sine';o.frequency.setValueAtTime(f,now);
+      o.detune.setValueAtTime(i===0?0:4,now);
+      var g=c.createGain();g.gain.setValueAtTime(i===0?1:.5,now);
+      o.connect(g);g.connect(m);o.start(now);o.stop(now+.95);
+    });
+  }
+  window.__chime=chime;
+  var b=document.createElement('button');b.id='sndToggle';b.innerHTML='🔊';
+  b.setAttribute('aria-label','Ativar ou desativar som');
+  b.onclick=function(e){e.stopPropagation();muted=!muted;b.innerHTML=muted?'🔇':'🔊';
+    b.style.background=muted?'rgba(120,120,120,.85)':'rgba(26,122,56,.92)';if(!muted)chime();};
+  document.body.appendChild(b);
+})();
+</script>
+</body>
+</html>
